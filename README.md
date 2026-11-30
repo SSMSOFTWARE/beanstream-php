@@ -112,7 +112,7 @@ does have states or provinces.
 
 
 ### Backwards Compatibility
-The default `$platform` value assigned is `'api'`, which sends your requests to the endpoint `'api.na.bambora.com'`. The ensure backwards compatibility, you may assign `$platform = 'www'` which will send your requests to the legacy endpoint `'www.beanstream.com/api'`.
+The default `$platform` value assigned is `'api'`, which sends your requests to the endpoint `'api.bam.shift4api.net'` (Shift4 domain; the legacy `api.na.bambora.com` and `www.beanstream.com/api` endpoints stop working after 2026-12-31). The legacy `$platform = 'www'` value is mapped to `'api'`.
 
 
 ### Ensuring TLS 1.2-Only Compatibility

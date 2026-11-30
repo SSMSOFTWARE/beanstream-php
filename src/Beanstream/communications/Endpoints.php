@@ -10,8 +10,7 @@ class Endpoints {
 	/**
 	 * Endpoints: Set BASE API Endpoint URL with inline {0} platform variable
 	 */
-	CONST BASE_URL_BAMBORANA = 'https://{0}.na.bambora.com';
-	CONST BASE_URL_BEANSTREAM = 'https://{0}.beanstream.com';  //keeping beanstream endpoint for backwards compatibility when $platform = 'www'
+	CONST BASE_URL_BAMBORANA = 'https://{0}.bam.shift4api.net';  //Shift4 domain; the legacy *.na.bambora.com and *.beanstream.com hosts stop working after 2026-12-31
 
 	/**
 	 * Endpoint URL holders
@@ -68,7 +67,11 @@ class Endpoints {
 	function __construct($platform, $version) {
 			
 		//assign endpoints
-		$baseUrl = ($platform == 'www' ? self::BASE_URL_BEANSTREAM . '/api' : self::BASE_URL_BAMBORANA);
+		//the legacy 'www' platform (www.beanstream.com/api) maps to the 'api' host on the Shift4 domain
+		if ($platform == 'www') {
+			$platform = 'api';
+		}
+		$baseUrl = self::BASE_URL_BAMBORANA;
 		
 		//payments
 		$this->basePaymentsURL = $baseUrl . '/{1}/payments';
@@ -77,7 +80,7 @@ class Endpoints {
 		$this->unreferencedReturnsURL = $this->basePaymentsURL . '/0/returns';
 		$this->voidsURL = $this->basePaymentsURL . '/{2}/void';
 		$this->continuationsURL = $this->basePaymentsURL . '/{2}/continue';
-		$this->tokenizationURL = ($platform == 'www' ? self::BASE_URL_BEANSTREAM . '/scripts/tokenization/tokens' : $baseUrl . '/scripts/tokenization/tokens');
+		$this->tokenizationURL = $baseUrl . '/scripts/tokenization/tokens';
 		
 		//profiles
 		$this->baseProfilesURL = $baseUrl . '/{1}/profiles';
